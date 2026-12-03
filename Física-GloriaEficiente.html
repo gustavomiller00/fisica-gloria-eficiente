@@ -1,0 +1,1073 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glória Eficiente | Laboratório</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #10131a;
+    --panel: #191e28;
+    --panel2: #202632;
+    --border: #2c3441;
+    --text: #f1f4f7;
+    --muted: #8993a3;
+    --green: #b8ed55;
+    --yellow: #f4ca58;
+    --blue: #68a9ff;
+    --red: #ff7777;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #151a23;
+    border-right: 1px solid var(--border);
+    padding: 26px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 9px 35px;
+}
+
+.brand-icon {
+    background: var(--green);
+    color: #17200c;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand strong { font-size: 15px; }
+.brand small { display: block; color: var(--muted); font-size: 10px; margin-top: 3px; }
+
+.nav-label {
+    color: #677283;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 12px 12px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #a5afbd;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: #29313b;
+    color: var(--green);
+}
+
+.nav-btn span:first-child { width: 20px; text-align: center; font-size: 16px; }
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.main {
+    min-width: 0;
+    flex: 1;
+    padding: 28px 32px;
+    max-width: 1700px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.topbar h1 { font-size: 22px; font-weight: 700; }
+.topbar p { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+    min-width: 0;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 13px;
+}
+
+.stat-value {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -.7px;
+}
+
+.stat-unit { font-size: 12px; color: var(--muted); font-weight: 400; }
+.stat-foot { color: var(--green); font-size: 10px; margin-top: 9px; }
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.card-heading h2 { font-size: 14px; }
+.card-heading small { color: var(--muted); font-size: 10px; }
+
+.chart {
+    height: 205px;
+    display: flex;
+    align-items: end;
+    gap: 9px;
+    padding: 12px 5px 25px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 48px,
+        #303744 49px,
+        transparent 50px
+    );
+}
+
+.bar-column {
+    flex: 1;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 7px;
+}
+
+.bar {
+    width: 75%;
+    max-width: 42px;
+    min-height: 3px;
+    background: #b8ed55;
+    border-radius: 5px 5px 1px 1px;
+    transition: height .3s;
+    opacity: .85;
+}
+
+.bar-column small {
+    position: absolute;
+    bottom: -19px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.legend { display: flex; gap: 15px; margin-top: 17px; }
+.legend span { font-size: 10px; color: var(--muted); }
+.legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+
+.efficiency {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.efficiency-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.efficiency-row span:last-child { color: var(--green); }
+
+.progress {
+    background: #303744;
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    background: var(--green);
+    height: 100%;
+    border-radius: 10px;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 15px;
+}
+
+.equipment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.equipment-row:last-child { border: 0; }
+
+.equipment-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.equipment-icon {
+    background: #2a3440;
+    border-radius: 9px;
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.equipment-info strong { display: block; font-size: 12px; }
+.equipment-info small { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
+.equipment-power { font-size: 11px; color: var(--green); white-space: nowrap; }
+
+.primary-btn, .secondary-btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.primary-btn { background: var(--green); color: #17200c; }
+.primary-btn:hover { background: #d0fa82; }
+.secondary-btn { background: #303744; color: var(--text); }
+.danger-btn { background: #492a30; color: #ff9999; border: 0; border-radius: 7px; padding: 7px 10px; font-size: 10px; }
+
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 5px 0 20px;
+}
+
+.page-title h2 { font-size: 19px; }
+.page-title p { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+.equipment-list { display: grid; gap: 10px; }
+
+.equipment-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 11px;
+}
+
+.equipment-actions { display: flex; align-items: center; gap: 10px; }
+.equipment-card .equipment-info strong { font-size: 13px; }
+
+.toggle {
+    appearance: none;
+    width: 34px;
+    height: 19px;
+    border-radius: 20px;
+    background: #424b59;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.toggle:checked { background: var(--green); }
+.toggle::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    background: white;
+    transition: .2s;
+}
+.toggle:checked::after { left: 18px; background: #273017; }
+
+.simulator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field { margin-bottom: 18px; }
+.field label { display: block; color: #aab4c1; font-size: 11px; margin-bottom: 9px; }
+
+.field input, .field select {
+    width: 100%;
+    padding: 12px;
+    color: var(--text);
+    background: #111720;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.field input:focus, .field select:focus { border-color: var(--green); }
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.result {
+    background: #222b35;
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.result small { color: var(--muted); font-size: 10px; }
+.result strong { display: block; font-size: 23px; margin-top: 8px; }
+.result em { font-size: 10px; color: var(--green); font-style: normal; }
+
+.comparison-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.comparison-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 12px 8px; }
+.comparison-table td { padding: 14px 8px; border-top: 1px solid var(--border); }
+.comparison-table td:last-child { color: var(--green); }
+
+.topic-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
+.topic-card { cursor: pointer; transition: .2s; }
+.topic-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.topic-card .topic-icon { font-size: 24px; margin-bottom: 15px; }
+.topic-card h3 { font-size: 13px; margin-bottom: 8px; }
+.topic-card p { font-size: 11px; line-height: 1.7; color: var(--muted); }
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #000a;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+    width: 100%;
+    max-width: 430px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header { display: flex; justify-content: space-between; margin-bottom: 22px; }
+.modal-header h2 { font-size: 17px; }
+.close-btn { background: none; color: var(--muted); border: 0; font-size: 22px; }
+
+.mobile-header { display: none; }
+
+@media(max-width: 1050px) {
+    .sidebar { width: 205px; }
+    .main { padding: 24px 20px; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .content-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 700px) {
+    .app { display: block; }
+    .sidebar { display: none; }
+    .main { padding: 18px 14px 85px; }
+    .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 23px;
+    }
+    .mobile-brand { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; }
+    .mobile-brand .brand-icon { width: 32px; height: 32px; }
+    .topbar { margin-bottom: 20px; }
+    .topbar h1 { font-size: 19px; }
+    .status { font-size: 9px; padding: 7px 9px; }
+    .stats { gap: 9px; }
+    .card { padding: 14px; }
+    .stat-value { font-size: 21px; }
+    .bottom-grid, .simulator-grid { grid-template-columns: 1fr; }
+    .topic-grid { grid-template-columns: 1fr 1fr; }
+    .page-title { align-items: flex-start; }
+    .equipment-card { padding: 12px; }
+    .equipment-card .equipment-power { display: none; }
+    .chart { gap: 5px; }
+    .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        background: #171d27f5;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 3px calc(10px + env(safe-area-inset-bottom));
+    }
+    .mobile-nav button {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        font-size: 9px;
+        display: grid;
+        gap: 4px;
+        justify-items: center;
+    }
+    .mobile-nav button span { font-size: 18px; }
+    .mobile-nav button.active { color: var(--green); }
+}
+
+@media(min-width: 701px) {
+    .mobile-nav { display: none; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">ϟ</div>
+        <div>
+            <strong>Glória Eficiente</strong>
+            <small>LABORATÓRIO DE ENERGIA</small>
+        </div>
+    </div>
+
+    <div class="nav-label">GERENCIAMENTO</div>
+    <button class="nav-btn active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-btn" data-page="equipamentos"><span>▣</span> Equipamentos</button>
+
+    <div class="nav-label">SIMULAÇÕES</div>
+    <button class="nav-btn" data-page="laboratorio"><span>ϟ</span> Laboratório elétrico</button>
+    <button class="nav-btn" data-page="iluminacao"><span>☼</span> Iluminação</button>
+
+    <div class="nav-label">CONHECIMENTO</div>
+    <button class="nav-btn" data-page="conceitos"><span>⌘</span> Fundamentos físicos</button>
+
+    <div class="sidebar-bottom">
+        Projeto acadêmico<br>
+        Física da Matéria<br>
+        <span style="color:var(--green)">Versão 0.1.0</span>
+    </div>
+</aside>
+
+<main class="main">
+
+<div class="mobile-header">
+    <div class="mobile-brand">
+        <div class="brand-icon">ϟ</div>
+        Glória Eficiente
+    </div>
+    <span style="color:var(--green);font-size:11px">● Sistema ativo</span>
+</div>
+
+<header class="topbar">
+    <div>
+        <h1 id="page-heading">Visão geral</h1>
+        <p>Laboratório de Energia e Iluminação · Comunidade da Glória</p>
+    </div>
+    <div class="status"><i></i> Simulação local ativa</div>
+</header>
+
+<!-- DASHBOARD -->
+<section class="section active" id="dashboard">
+
+    <div class="stats">
+        <div class="card">
+            <div class="stat-label">Consumo mensal estimado</div>
+            <div class="stat-value"><span id="total-kwh">0</span> <span class="stat-unit">kWh</span></div>
+            <div class="stat-foot">↗ Projeção de 30 dias</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Potência instalada</div>
+            <div class="stat-value"><span id="total-power">0</span> <span class="stat-unit">W</span></div>
+            <div class="stat-foot">Equipamentos cadastrados ativos</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Corrente total estimada</div>
+            <div class="stat-value"><span id="total-current">0</span> <span class="stat-unit">A</span></div>
+            <div class="stat-foot">Considerando 127 V</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">Custo mensal estimado</div>
+            <div class="stat-value">R$ <span id="total-cost">0</span></div>
+            <div class="stat-foot">Tarifa configurável</div>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <div class="card">
+            <div class="card-heading">
+                <h2>Consumo por equipamento</h2>
+                <small>kWh / mês</small>
+            </div>
+            <div class="chart" id="consumption-chart"></div>
+            <div class="legend">
+                <span><i style="background:var(--green)"></i>Consumo mensal</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-heading">
+                <h2>Indicadores energéticos</h2>
+                <small>Distribuição da potência</small>
+            </div>
+            <div class="efficiency" id="efficiency-list"></div>
+        </div>
+    </div>
+
+    <div class="bottom-grid">
+        <div class="card">
+            <div class="card-heading">
+                <h2>Equipamentos recentes</h2>
+                <button class="secondary-btn" onclick="navigate('equipamentos')">Ver todos</button>
+            </div>
+            <div id="recent-equipment"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-heading">
+                <h2>Laboratório</h2>
+                <small>Atalhos</small>
+            </div>
+            <div class="equipment-row">
+                <div class="equipment-info">
+                    <div class="equipment-icon">ϟ</div>
+                    <div><strong>Lei de Ohm</strong><small>Simule tensão e resistência</small></div>
+                </div>
+                <button class="secondary-btn" onclick="navigate('laboratorio')">Abrir</button>
+            </div>
+            <div class="equipment-row">
+                <div class="equipment-info">
+                    <div class="equipment-icon">☼</div>
+                    <div><strong>Eficiência luminosa</strong><small>Compare tecnologias</small></div>
+                </div>
+                <button class="secondary-btn" onclick="navigate('iluminacao')">Abrir</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPAMENTOS -->
+<section class="section" id="equipamentos">
+    <div class="page-title">
+        <div><h2>Equipamentos</h2><p>Gerencie as cargas elétricas da simulação.</p></div>
+        <button class="primary-btn" onclick="openModal()">+ Adicionar</button>
+    </div>
+    <div class="stats">
+        <div class="card"><div class="stat-label">Equipamentos cadastrados</div><div class="stat-value" id="equipment-count">0</div></div>
+        <div class="card"><div class="stat-label">Equipamentos ativos</div><div class="stat-value" id="active-count">0</div></div>
+    </div>
+    <div class="equipment-list" id="equipment-list"></div>
+</section>
+
+<!-- LABORATÓRIO -->
+<section class="section" id="laboratorio">
+    <div class="page-title">
+        <div><h2>Laboratório elétrico</h2><p>Altere os parâmetros e observe o comportamento do circuito.</p></div>
+    </div>
+
+    <div class="simulator-grid">
+        <div class="card">
+            <div class="card-heading"><h2>Parâmetros do circuito</h2><small>Corrente contínua · Modelo resistivo</small></div>
+
+            <div class="field">
+                <label>Tensão elétrica (V)</label>
+                <input id="voltage" type="number" min="0" max="1000" value="127">
+            </div>
+            <div class="field">
+                <label>Resistência elétrica (Ω)</label>
+                <input id="resistance" type="number" min="0.1" value="100">
+            </div>
+            <div class="field">
+                <label>Horas de funcionamento por dia</label>
+                <input id="hours" type="number" min="0" max="24" step="0.5" value="8">
+            </div>
+            <div class="field">
+                <label>Dias de funcionamento no mês</label>
+                <input id="days" type="number" min="0" max="31" value="30">
+            </div>
+            <button class="primary-btn" style="width:100%" onclick="calculateCircuit()">Calcular circuito</button>
+        </div>
+
+        <div class="card">
+            <div class="card-heading"><h2>Resultados da simulação</h2><small>Valores calculados</small></div>
+            <div class="result-grid">
+                <div class="result"><small>Corrente elétrica</small><strong id="sim-current">1,27</strong><em>Ampères (A)</em></div>
+                <div class="result"><small>Potência elétrica</small><strong id="sim-power">161,29</strong><em>Watts (W)</em></div>
+                <div class="result"><small>Energia diária</small><strong id="sim-daily">1,29</strong><em>kWh / dia</em></div>
+                <div class="result"><small>Energia mensal</small><strong id="sim-monthly">38,71</strong><em>kWh / mês</em></div>
+            </div>
+            <div style="margin-top:20px;padding:14px;background:#222b35;border-radius:9px">
+                <small style="color:var(--muted)">Modelo matemático utilizado</small>
+                <p style="margin-top:10px;font-size:13px;color:var(--green)">I = V / R</p>
+                <p style="margin-top:8px;font-size:13px;color:var(--green)">P = V² / R</p>
+                <p style="margin-top:8px;font-size:13px;color:var(--green)">E = P × t</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ILUMINAÇÃO -->
+<section class="section" id="iluminacao">
+    <div class="page-title">
+        <div><h2>Eficiência da iluminação</h2><p>Compare o desempenho energético de diferentes tecnologias.</p></div>
+    </div>
+
+    <div class="card" style="margin-bottom:15px">
+        <div class="card-heading"><h2>Comparador de lâmpadas</h2><small>Mesmo fluxo luminoso de referência</small></div>
+        <div class="field">
+            <label>Fluxo luminoso desejado (lúmens)</label>
+            <input id="lumens" type="number" value="800" min="1" oninput="compareLighting()">
+        </div>
+        <div style="overflow-x:auto">
+            <table class="comparison-table">
+                <thead><tr><th>Tecnologia</th><th>Potência</th><th>Eficiência</th><th>Consumo mensal</th></tr></thead>
+                <tbody id="lighting-results"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="font-size:14px;margin-bottom:10px">Entenda a eficiência luminosa</h2>
+        <p style="font-size:12px;line-height:1.8;color:var(--muted)">
+            A eficiência luminosa indica quanto fluxo luminoso uma fonte produz por unidade de potência elétrica. Quanto maior o valor em lúmens por watt (lm/W), maior a quantidade de luz produzida para cada watt consumido.
+        </p>
+    </div>
+</section>
+
+<!-- CONCEITOS -->
+<section class="section" id="conceitos">
+    <div class="page-title">
+        <div><h2>Fundamentos físicos</h2><p>Conexões entre os conceitos de Física e a aplicação prática.</p></div>
+    </div>
+
+    <div class="topic-grid">
+        <div class="card topic-card">
+            <div class="topic-icon">ϟ</div>
+            <h3>Cargas elétricas</h3>
+            <p>Estudo das propriedades das cargas e suas interações elétricas.</p>
+        </div>
+        <div class="card topic-card">
+            <div class="topic-icon">◎</div>
+            <h3>Lei de Gauss</h3>
+            <p>Relação entre fluxo elétrico e carga elétrica encerrada por uma superfície.</p>
+        </div>
+        <div class="card topic-card">
+            <div class="topic-icon">↯</div>
+            <h3>Corrente elétrica</h3>
+            <p>Movimento ordenado de cargas elétricas em um condutor.</p>
+        </div>
+        <div class="card topic-card">
+            <div class="topic-icon">Ω</div>
+            <h3>Resistência</h3>
+            <p>Oposição à passagem da corrente elétrica em um material.</p>
+        </div>
+        <div class="card topic-card">
+            <div class="topic-icon">▤</div>
+            <h3>Capacitores</h3>
+            <p>Armazenamento de energia em campos elétricos.</p>
+        </div>
+        <div class="card topic-card">
+            <div class="topic-icon">⚙</div>
+            <h3>Motores elétricos</h3>
+            <p>Conversão de energia elétrica em energia mecânica.</p>
+        </div>
+        <div class="card topic-card">
+            <div class="topic-icon">☼</div>
+            <h3>Óptica</h3>
+            <p>Propagação, reflexão, refração e comportamento da luz.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<!-- NAVEGAÇÃO MOBILE -->
+<nav class="mobile-nav">
+    <button class="active" data-page="dashboard"><span>▦</span>Início</button>
+    <button data-page="equipamentos"><span>▣</span>Equipamentos</button>
+    <button data-page="laboratorio"><span>ϟ</span>Laboratório</button>
+    <button data-page="iluminacao"><span>☼</span>Iluminação</button>
+    <button data-page="conceitos"><span>⌘</span>Física</button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal" id="equipment-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Novo equipamento</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="equipment-form">
+            <div class="field">
+                <label>Nome do equipamento</label>
+                <input name="name" placeholder="Ex.: Lâmpada LED" required>
+            </div>
+            <div class="field">
+                <label>Categoria</label>
+                <select name="icon">
+                    <option value="💡">Iluminação</option>
+                    <option value="🌀">Ventilação</option>
+                    <option value="❄️">Refrigeração</option>
+                    <option value="📺">Eletrônicos</option>
+                    <option value="⚙️">Outros</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Potência (W)</label>
+                <input name="power" type="number" min="0.1" step="0.1" required>
+            </div>
+            <div class="field">
+                <label>Tensão de funcionamento (V)</label>
+                <input name="voltage" type="number" min="0.1" value="127" required>
+            </div>
+            <div class="field">
+                <label>Horas de uso por dia</label>
+                <input name="hours" type="number" min="0" max="24" step="0.5" value="8" required>
+            </div>
+            <button class="primary-btn" style="width:100%" type="submit">Cadastrar equipamento</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// DADOS INICIAIS
+const initialEquipment = [
+    {id:1,name:"Lâmpada LED",icon:"💡",power:12,voltage:127,hours:8,active:true},
+    {id:2,name:"Ventilador",icon:"🌀",power:80,voltage:127,hours:6,active:true},
+    {id:3,name:"Televisão",icon:"📺",power:100,voltage:127,hours:5,active:true},
+    {id:4,name:"Geladeira",icon:"❄️",power:150,voltage:127,hours:24,active:true},
+    {id:5,name:"Computador",icon:"🖥️",power:250,voltage:127,hours:5,active:true}
+];
+
+let equipment = JSON.parse(localStorage.getItem("gloriaEquipment")) || initialEquipment;
+
+const money = value => value.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const number = value => value.toLocaleString("pt-BR",{maximumFractionDigits:2});
+const activeEquipment = () => equipment.filter(item => item.active);
+
+function save() {
+    localStorage.setItem("gloriaEquipment",JSON.stringify(equipment));
+}
+
+function navigate(page) {
+    document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll("[data-page]").forEach(el => el.classList.toggle("active",el.dataset.page === page));
+
+    document.getElementById(page).classList.add("active");
+
+    const titles = {
+        dashboard:"Visão geral",
+        equipamentos:"Gerenciamento de equipamentos",
+        laboratorio:"Laboratório elétrico",
+        iluminacao:"Eficiência da iluminação",
+        conceitos:"Fundamentos físicos"
+    };
+
+    document.getElementById("page-heading").textContent = titles[page];
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click",() => navigate(button.dataset.page));
+});
+
+function calculateTotals() {
+    const active = activeEquipment();
+
+    const power = active.reduce((sum,item) => sum + item.power,0);
+    const daily = active.reduce((sum,item) => sum + item.power * item.hours / 1000,0);
+    const monthly = daily * 30;
+    const cost = monthly * 0.95;
+    const current = active.reduce((sum,item) => sum + item.power / item.voltage,0);
+
+    document.getElementById("total-kwh").textContent = number(monthly);
+    document.getElementById("total-power").textContent = number(power);
+    document.getElementById("total-current").textContent = number(current);
+    document.getElementById("total-cost").textContent = money(cost);
+
+    document.getElementById("equipment-count").textContent = equipment.length;
+    document.getElementById("active-count").textContent = active.length;
+
+    renderChart();
+    renderEfficiency();
+    renderRecent();
+    renderEquipment();
+}
+
+function renderChart() {
+    const container = document.getElementById("consumption-chart");
+    const values = activeEquipment().map(item => ({
+        name:item.name,
+        value:item.power * item.hours * 30 / 1000
+    }));
+
+    const max = Math.max(...values.map(item => item.value),1);
+
+    container.innerHTML = values.length ? values.map((item,index) => `
+        <div class="bar-column" title="${item.name}: ${number(item.value)} kWh">
+            <div class="bar" style="height:${item.value/max*85}%"></div>
+            <small>${index+1}</small>
+        </div>
+    `).join("") : '<span style="color:var(--muted);font-size:11px">Nenhum equipamento ativo</span>';
+}
+
+function renderEfficiency() {
+    const container = document.getElementById("efficiency-list");
+    const items = activeEquipment();
+    const total = items.reduce((sum,item) => sum + item.power,0);
+
+    container.innerHTML = items.length ? items.map(item => {
+        const percentage = total ? item.power / total * 100 : 0;
+        return `
+            <div>
+                <div class="efficiency-row">
+                    <span>${item.name}</span>
+                    <span>${number(percentage)}%</span>
+                </div>
+                <div class="progress"><div style="width:${percentage}%"></div></div>
+            </div>`;
+    }).join("") : '<small style="color:var(--muted)">Sem equipamentos ativos.</small>';
+}
+
+function renderRecent() {
+    document.getElementById("recent-equipment").innerHTML =
+        activeEquipment().slice(0,4).map(item => `
+        <div class="equipment-row">
+            <div class="equipment-info">
+                <div class="equipment-icon">${item.icon}</div>
+                <div><strong>${item.name}</strong><small>${item.hours} horas/dia</small></div>
+            </div>
+            <span class="equipment-power">${item.power} W</span>
+        </div>
+    `).join("") || '<small style="color:var(--muted)">Nenhum equipamento ativo.</small>';
+}
+
+function renderEquipment() {
+    document.getElementById("equipment-list").innerHTML = equipment.map(item => `
+        <div class="equipment-card">
+            <div class="equipment-info">
+                <div class="equipment-icon">${item.icon}</div>
+                <div>
+                    <strong>${item.name}</strong>
+                    <small>${item.power} W · ${item.voltage} V · ${item.hours} h/dia</small>
+                </div>
+            </div>
+            <div class="equipment-actions">
+                <span class="equipment-power">${item.active ? "Ativo" : "Inativo"}</span>
+                <input class="toggle" type="checkbox" ${item.active ? "checked" : ""}
+                    aria-label="Ativar ${item.name}"
+                    onchange="toggleEquipment(${item.id})">
+                <button class="danger-btn" onclick="removeEquipment(${item.id})">Excluir</button>
+            </div>
+        </div>
+    `).join("") || '<div class="card">Nenhum equipamento cadastrado.</div>';
+}
+
+function toggleEquipment(id) {
+    const item = equipment.find(item => item.id === id);
+    if (!item) return;
+    item.active = !item.active;
+    save();
+    calculateTotals();
+}
+
+function removeEquipment(id) {
+    if (!confirm("Deseja remover este equipamento?")) return;
+    equipment = equipment.filter(item => item.id !== id);
+    save();
+    calculateTotals();
+}
+
+function openModal() {
+    document.getElementById("equipment-modal").classList.add("open");
+}
+
+function closeModal() {
+    document.getElementById("equipment-modal").classList.remove("open");
+}
+
+document.getElementById("equipment-form").addEventListener("submit",event => {
+    event.preventDefault();
+
+    const form = new FormData(event.target);
+
+    equipment.push({
+        id:Date.now(),
+        name:form.get("name").trim(),
+        icon:form.get("icon"),
+        power:Number(form.get("power")),
+        voltage:Number(form.get("voltage")),
+        hours:Number(form.get("hours")),
+        active:true
+    });
+
+    save();
+    calculateTotals();
+    event.target.reset();
+    closeModal();
+});
+
+document.getElementById("equipment-modal").addEventListener("click",event => {
+    if (event.target.id === "equipment-modal") closeModal();
+});
+
+// SIMULADOR ELÉTRICO
+function calculateCircuit() {
+    const V = Number(document.getElementById("voltage").value);
+    const R = Number(document.getElementById("resistance").value);
+    const H = Number(document.getElementById("hours").value);
+    const D = Number(document.getElementById("days").value);
+
+    if (![V,R,H,D].every(Number.isFinite) || V < 0 || R <= 0 || H < 0 || H > 24 || D < 0 || D > 31) {
+        alert("Verifique os valores informados.");
+        return;
+    }
+
+    const I = V / R;
+    const P = V * I;
+    const daily = P * H / 1000;
+    const monthly = daily * D;
+
+    document.getElementById("sim-current").textContent = number(I);
+    document.getElementById("sim-power").textContent = number(P);
+    document.getElementById("sim-daily").textContent = number(daily);
+    document.getElementById("sim-monthly").textContent = number(monthly);
+}
+
+["voltage","resistance","hours","days"].forEach(id => {
+    document.getElementById(id).addEventListener("input",calculateCircuit);
+});
+
+// COMPARADOR DE ILUMINAÇÃO
+const technologies = [
+    {name:"LED",efficiency:100},
+    {name:"Fluorescente",efficiency:60},
+    {name:"Incandescente",efficiency:15}
+];
+
+function compareLighting() {
+    const lumens = Number(document.getElementById("lumens").value);
+    const container = document.getElementById("lighting-results");
+
+    if (!Number.isFinite(lumens) || lumens <= 0) {
+        container.innerHTML = "";
+        return;
+    }
+
+    container.innerHTML = technologies.map(item => {
+        const power = lumens / item.efficiency;
+        const monthly = power * 5 * 30 / 1000;
+
+        return `
+            <tr>
+                <td>${item.name}</td>
+                <td>${number(power)} W</td>
+                <td>${item.efficiency} lm/W</td>
+                <td>${number(monthly)} kWh</td>
+            </tr>`;
+    }).join("");
+}
+
+calculateTotals();
+calculateCircuit();
+compareLighting();
+</script>
+</body>
+</html>
